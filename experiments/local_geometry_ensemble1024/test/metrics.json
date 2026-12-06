@@ -1,0 +1,49 @@
+{
+  "instance_miou": 0.8627471363333095,
+  "class_miou": 0.8330760578191277,
+  "accuracy": 0.946736568697808,
+  "per_class_iou": {
+    "Airplane": 0.8428352474487535,
+    "Bag": 0.7675142865233751,
+    "Cap": 0.8576501255040203,
+    "Car": 0.7953931767680361,
+    "Chair": 0.9117287225834445,
+    "Earphone": 0.7906176698024325,
+    "Guitar": 0.9147735063015953,
+    "Knife": 0.8767716904836999,
+    "Lamp": 0.8482608907160025,
+    "Laptop": 0.9588544934534794,
+    "Motorbike": 0.7468517858388346,
+    "Mug": 0.9383224047942026,
+    "Pistol": 0.8121862356981395,
+    "Rocket": 0.6441708348371903,
+    "Skateboard": 0.7811325492500493,
+    "Table": 0.8421533051027883
+  },
+  "class_count": 16,
+  "instance_count": 2874,
+  "loss": 0.15629978930589303,
+  "split": "test",
+  "points": 1024,
+  "eval_seed": 42,
+  "ensemble": {
+    "method": "equal_mean_point_probabilities",
+    "members": [
+      {
+        "checkpoint": "experiments/local_geometry_normals/best.pt",
+        "seed": 42,
+        "selected_epoch": 77
+      },
+      {
+        "checkpoint": "experiments/local_geometry_normals_seed7/best.pt",
+        "seed": 7,
+        "selected_epoch": 79
+      },
+      {
+        "checkpoint": "experiments/local_geometry_normals_seed2026/best.pt",
+        "seed": 2026,
+        "selected_epoch": 54
+      }
+    ]
+  }
+}

@@ -5,13 +5,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from checkpoint import load_for_inference
+from checkpoint import load_predictor
 from data import NAMES, ShapeNetPart, normalize
 from evaluate import plot_example, predict_example
 from metrics import shape_iou
 
 
-DEFAULT_CHECKPOINT = Path(__file__).resolve().parent / "experiments/local_geometry_2048_finetune/best.pt"
+EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
+DEFAULT_CHECKPOINT = EXPERIMENTS / "local_geometry_2048_finetune/best.pt"
 
 
 def chair_surface(count, seed):
@@ -42,7 +43,9 @@ def chair_surface(count, seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
+    weights = parser.add_mutually_exclusive_group()
+    weights.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
+    weights.add_argument("--ensemble", action="store_true", help="Use the three published 1024-point models")
     parser.add_argument("--data", help="Unpacked ShapeNetPart root to use a real test shape")
     parser.add_argument("--category", choices=NAMES, default="Chair")
     parser.add_argument("--out", type=Path, default=Path("runs/demo"))
@@ -51,7 +54,11 @@ def main():
     if not args.data and args.category != "Chair":
         parser.error("Supply --data for a ShapeNetPart example of this category")
     torch.set_num_threads(4)
-    model, cfg, _ = load_for_inference(args.checkpoint, args.device)
+    paths = [args.checkpoint]
+    if args.ensemble:
+        paths = [EXPERIMENTS / f"local_geometry_normals{suffix}/best.pt"
+                 for suffix in ("", "_seed7", "_seed2026")]
+    model, cfg, _ = load_predictor(paths, args.device)
     seed = cfg.get("eval_seed", cfg["seed"])
     if args.data:
         ds = ShapeNetPart(args.data, "test", cfg["points"], cfg["normals"], seed, cache=False)
@@ -65,7 +72,8 @@ def main():
         origin = "程序生成的椅子 · 现场推理示例"
     prediction = predict_example(model, x, category, args.device)
     score = shape_iou(prediction, target, category)
-    title = f"{origin}<br><sup>{len(target)} 点 · 单物体 IoU {score:.2%} · 红色为错分点</sup>"
+    method = "三模型概率平均" if args.ensemble else "单模型"
+    title = f"{origin}<br><sup>{method} · {len(target)} 点 · 单物体 IoU {score:.2%} · 红色为错分点</sup>"
     plot_example(x[:3].T, target, prediction, category, args.out, title, standalone=True)
     print(f"{args.category}: {len(target)} points, shape IoU {score:.4f}")
     print((args.out / f"{args.category}.html").resolve())

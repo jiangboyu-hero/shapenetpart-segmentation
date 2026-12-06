@@ -5,7 +5,7 @@ from data import ShapeNetPart, NAMES
 
 def main():
     root=Path('data/shapenetcore_partanno_segmentation_benchmark_v0_normal')
-    datasets={s:ShapeNetPart(root,s) for s in ['train','val','test']}
+    datasets={s:ShapeNetPart(root,s,cache=False) for s in ['train','val','test']}
     sets={s:{str(p) for p,c in ds.items} for s,ds in datasets.items()}
     for s,ds in datasets.items():
         assert len(sets[s])==len(ds),f'Duplicate shapes in {s}'
@@ -21,7 +21,6 @@ def main():
     # Validate every raw shape's dimensions, finite values and category/part consistency.
     for s,ds in datasets.items():
         for i in range(len(ds)): ds[i]
-        ds.cache.clear()
     Path('data/audit.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(json.dumps(result,indent=2),flush=True)
 

@@ -10,7 +10,7 @@ cd shapenetpart-segmentation
 ```
 
 1. 在克隆目录双击 **`demo/preview.html`**。拖动任意一幅点云可以同步旋转三个视图，红色点表示错分。该页是随仓库提供的程序生成椅子，用真实权重在 CPU 上推理后导出，浏览器离线即可打开。
-2. 展示真实测试结果时，打开 **`最终图集`**。其中有 16 类物体的真值与预测。下图是固定测试清单中的第一把椅子，左右分别为真值和预测，部件编号 12、13、14 分别对应椅背、椅面、椅腿。
+2. 展示真实测试结果时，打开 **`最终图集`** 查看 2048 点单模型的 16 类样例。下图展示 1024 点三模型集成在测试清单中第一把椅子上的输出。左右分别为真值和预测，部件编号 12、13、14 分别对应椅背、椅面、椅腿。
 3. 按讲解提纲介绍数据、模型和对照实验。[答辩与复现说明](答辩与复现说明.md) · [最终综合报告](作业六_最终综合报告.md) · [16 类真实测试图](最终图集)
 
 ![真实椅子测试样本的逐点真值和预测](demo/chair-test.png)
@@ -21,10 +21,13 @@ cd shapenetpart-segmentation
 | --- | ---: | ---: |
 | 1024 点，条件模型＋法向量，三种子均值 ± 样本标准差 | 84.41% ± 0.10 个百分点 | 80.84% ± 0.33 个百分点 |
 | 1024 点，增加局部几何，三种子均值 ± 样本标准差 | **85.58% ± 0.05 个百分点** | **82.39% ± 0.44 个百分点** |
+| 1024 点，三份局部模型在同一批点上做概率平均 | **86.27%** | **83.31%** |
 | 2048 点，原局部模型直接评测，seed 42 | 84.77% | 82.21% |
 | 2048 点，额外微调 40 轮，seed 42 | **85.49%** | **83.11%** |
 
 测试集共 **2,874 个物体、16 类**。每个物体固定采样一次。1024 点实验使用训练种子 42、7、2026，评测采样种子统一为 42。增加局部几何后，三种子的 Instance 和 Class mIoU 平均分别增加 1.17、1.55 个百分点。2048 点的两行使用同一批测试点，单列报告额外微调的结果。[原始统计](最终实验统计.json) · [各实验的权重、配置和指标](experiments)
+
+发布版复用了三个训练种子的现成权重，逐点等权平均 softmax 概率后取最大项。相对同为 1024 点的 seed 42 单模型（85.55% / 82.90%），两项测试指标分别提升 **0.72 和 0.41 个百分点**。在 RTX 5070 上，8 个物体一批的前向耗时从 2.73 ms 增至 8.33 ms。三种子均值衡量独立训练的稳定性，概率集成衡量三个模型共同预测的效果。[集成验证集结果](experiments/local_geometry_ensemble1024/val/metrics.json) · [集成测试集结果](experiments/local_geometry_ensemble1024/test/metrics.json)
 
 ## 现场运行模型
 
@@ -34,7 +37,7 @@ cd shapenetpart-segmentation
 py -3.10 -m venv .venv
 .\.venv\Scripts\python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python demo.py
+.\.venv\Scripts\python demo.py --ensemble
 ```
 
 打开 `runs/demo/Chair.html` 查看本次推理，也会得到 PNG 和含逐点预测的 NPZ。Linux 可用 `python3.10 -m venv .venv`，之后用 `.venv/bin/python`。Windows/Linux 配有兼容 NVIDIA 驱动时，可将安装命令中的 `/whl/cpu` 改为 `/whl/cu128`。以下示例中的 `python` 表示已安装上述依赖的解释器。[PyTorch 2.7.1 安装选项](https://pytorch.org/get-started/previous-versions/#v271)
@@ -47,6 +50,7 @@ python -m unittest discover -v
 python demo.py --data data/shapenetcore_partanno_segmentation_benchmark_v0_normal --category Airplane --out runs/demo_airplane
 python evaluate.py --checkpoint experiments/local_geometry_normals/best.pt --out runs/recheck1024
 python evaluate.py --checkpoint experiments/local_geometry_2048_finetune/best.pt --out runs/recheck2048
+python evaluate.py --checkpoint experiments/local_geometry_normals/best.pt --ensemble-with experiments/local_geometry_normals_seed7/best.pt experiments/local_geometry_normals_seed2026/best.pt --eval-seed 42 --out runs/recheck_ensemble
 ```
 
 下载程序支持断点续传，按归档的 SHA-256 校验后解压。已有完整数据时，可在评测命令加 `--data 数据集根目录`，根目录应包含 `synsetoffset2category.txt` 和 `train_test_split`。评测默认按设备选择 CUDA 或 CPU，`--device cpu --batch-size 2` 可在小内存机器运行。加 `--visualize` 会为每类首个样本生成 PNG、可旋转 HTML 和 NPZ，保留输出目录中的 `plotly.min.js` 可离线查看整组图。[课程数据源](https://huggingface.co/datasets/cminst/ShapeNet/blob/main/shapenetcore_partanno_segmentation_benchmark_v0_normal.zip) · [归档校验值](experiments/data_source.json)

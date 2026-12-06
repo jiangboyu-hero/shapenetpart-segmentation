@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from checkpoint import load_for_inference
+from checkpoint import load_predictor
 from data import ShapeNetPart, NAMES, PARTS
 from metrics import shape_iou
 from train import run_epoch
@@ -107,6 +107,8 @@ def visualize(model, ds, device, out):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--ensemble-with", nargs="+", default=[], metavar="CHECKPOINT",
+                        help="Average these models' point probabilities with the first model")
     parser.add_argument("--data")
     parser.add_argument("--out")
     parser.add_argument("--visualize", action="store_true")
@@ -117,11 +119,11 @@ def main():
     parser.add_argument("--device", choices=["cpu", "cuda"],
                         default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    if (args.points is not None or args.eval_seed is not None) and not args.out:
-        parser.error("--out is required when changing the point count or sampling seed")
+    if (args.points is not None or args.eval_seed is not None or args.ensemble_with) and not args.out:
+        parser.error("--out is required for a changed sampling protocol or an ensemble")
 
     torch.set_num_threads(4)
-    model, cfg, epoch = load_for_inference(args.checkpoint, args.device)
+    model, cfg, members = load_predictor([args.checkpoint, *args.ensemble_with], args.device)
     points = cfg["points"] if args.points is None else args.points
     eval_seed = cfg.get("eval_seed", cfg["seed"]) if args.eval_seed is None else args.eval_seed
     batch = cfg["batch_size"] if args.batch_size is None else args.batch_size
@@ -130,8 +132,11 @@ def main():
     ds = ShapeNetPart(args.data or cfg["data"], args.split, points, cfg["normals"], eval_seed,
                       cache=False)
     result = run_epoch(model, DataLoader(ds, batch_size=batch), args.device)
-    result.update(checkpoint=str(args.checkpoint), selected_epoch=epoch, split=args.split,
-                  points=points, eval_seed=eval_seed)
+    result.update(split=args.split, points=points, eval_seed=eval_seed)
+    if len(members) > 1:
+        result["ensemble"] = {"method": "equal_mean_point_probabilities", "members": members}
+    else:
+        result.update(checkpoint=args.checkpoint, selected_epoch=members[0]["selected_epoch"])
     ck_dir = Path(args.checkpoint).parent
     if ck_dir.resolve().is_relative_to(Path(__file__).resolve().parent / "experiments"):
         ck_dir = Path("runs") / ck_dir.name

@@ -1,4 +1,5 @@
-"""PointNet-style baseline and category-conditioned dual-pooling variant."""
+"""PointNet-style part segmentation with category and local geometry variants."""
+import math
 import torch
 from torch import nn
 from data import NAMES, PARTS
@@ -74,3 +75,16 @@ def build_model(normals=False,variant='conditioned'):
     if variant=='local_geometry': return LocalGeometryPartNet(normals)
     if variant not in ('baseline','conditioned'): raise ValueError(f'Unknown variant: {variant}')
     return PartNet(normals,variant)
+
+
+class ProbabilityEnsemble(nn.Module):
+    """Equal-weight average of per-point posteriors on one shared input cloud."""
+    def __init__(self, models):
+        super().__init__()
+        self.members = nn.ModuleList(models)
+        if not self.members:
+            raise ValueError("An ensemble needs at least one model")
+
+    def forward(self, points, categories):
+        log_probs = [model(points, categories).log_softmax(dim=1) for model in self.members]
+        return torch.logsumexp(torch.stack(log_probs), dim=0) - math.log(len(self.members))

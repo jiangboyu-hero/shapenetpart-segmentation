@@ -1,6 +1,6 @@
 import unittest
 import torch
-from model import build_model
+from model import build_model, ProbabilityEnsemble
 
 class LocalGeometryTests(unittest.TestCase):
     def test_learned_branch_permutation_and_gradient(self):
@@ -21,5 +21,16 @@ class LocalGeometryTests(unittest.TestCase):
     def test_initial_residual_preserves_pointnet_features(self):
         model=build_model(True,'local_geometry').eval(); x=torch.randn(2,6,32)
         with torch.no_grad(): torch.testing.assert_close(model.encode_local(x),model.local(x))
+
+    def test_ensemble_averages_each_points_probabilities(self):
+        torch.manual_seed(19)
+        models = [build_model(False, 'baseline').eval(), build_model(False, 'baseline').eval()]
+        x = torch.randn(2, 3, 31)
+        categories = torch.tensor([0, 4])
+        with torch.inference_mode():
+            expected = sum(model(x, categories).softmax(1) for model in models) / len(models)
+            output = ProbabilityEnsemble(models).eval()(x, categories).exp()
+        torch.testing.assert_close(output, expected)
+        torch.testing.assert_close(output.sum(1), torch.ones((2, 31)))
 
 if __name__=='__main__': unittest.main(verbosity=2)

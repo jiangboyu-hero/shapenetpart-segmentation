@@ -1,0 +1,16 @@
+{
+  "device": "NVIDIA GeForce RTX 5070",
+  "torch": "2.7.1+cu128",
+  "inputs": "first 8 validation objects, XYZ and normals, preloaded on device",
+  "batch_size": 8,
+  "points": 1024,
+  "eval_seed": 42,
+  "warmup_batches_per_model": 12,
+  "groups": 9,
+  "batches_per_group": 25,
+  "method": "alternating order, synchronized CUDA events, median of group means; forward only",
+  "median_ms_per_batch": {
+    "seed42_single": 2.7310720825195314,
+    "three_model_probability_average": 8.333175048828124
+  }
+}
