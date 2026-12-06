@@ -1,0 +1,82 @@
+{
+  "baseline_xyz": {
+    "epochs": 80,
+    "selected_epoch": 72,
+    "best_val_instance": 0.8597936496865926,
+    "seconds_train_and_val": 487.0300000000061,
+    "parameters": 395378,
+    "checkpoint_verified": true
+  },
+  "baseline_normals": {
+    "epochs": 80,
+    "selected_epoch": 80,
+    "best_val_instance": 0.8644481335266786,
+    "seconds_train_and_val": 482.21900000000096,
+    "parameters": 395570,
+    "checkpoint_verified": true
+  },
+  "conditioned_xyz": {
+    "epochs": 80,
+    "selected_epoch": 75,
+    "best_val_instance": 0.861626992781945,
+    "seconds_train_and_val": 539.2599999999929,
+    "parameters": 543090,
+    "checkpoint_verified": true
+  },
+  "conditioned_normals": {
+    "epochs": 80,
+    "selected_epoch": 73,
+    "best_val_instance": 0.8663460402426657,
+    "seconds_train_and_val": 543.7969999999932,
+    "parameters": 543282,
+    "checkpoint_verified": true
+  },
+  "local_geometry_normals": {
+    "epochs": 80,
+    "selected_epoch": 77,
+    "best_val_instance": 0.8746218947777484,
+    "seconds_train_and_val": 1692.859000000004,
+    "parameters": 562578,
+    "checkpoint_verified": true
+  },
+  "local_geometry_2048_finetune": {
+    "epochs": 40,
+    "selected_epoch": 31,
+    "best_val_instance": 0.8709536697054487,
+    "seconds_train_and_val": 1568.4109999999996,
+    "parameters": 562578,
+    "checkpoint_verified": true
+  },
+  "conditioned_normals_seed7": {
+    "epochs": 80,
+    "selected_epoch": 70,
+    "best_val_instance": 0.866887559828442,
+    "seconds_train_and_val": 552.2840000000006,
+    "parameters": 543282,
+    "checkpoint_verified": true
+  },
+  "local_geometry_normals_seed7": {
+    "epochs": 80,
+    "selected_epoch": 79,
+    "best_val_instance": 0.8745242994164728,
+    "seconds_train_and_val": 1356.2009999999955,
+    "parameters": 562578,
+    "checkpoint_verified": true
+  },
+  "conditioned_normals_seed2026": {
+    "epochs": 80,
+    "selected_epoch": 71,
+    "best_val_instance": 0.8664126912428157,
+    "seconds_train_and_val": 537.078999999997,
+    "parameters": 543282,
+    "checkpoint_verified": true
+  },
+  "local_geometry_normals_seed2026": {
+    "epochs": 80,
+    "selected_epoch": 54,
+    "best_val_instance": 0.8745647851693726,
+    "seconds_train_and_val": 1351.5050000000047,
+    "parameters": 562578,
+    "checkpoint_verified": true
+  }
+}

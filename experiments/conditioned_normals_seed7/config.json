@@ -1,0 +1,17 @@
+{
+  "data": "data/shapenetcore_partanno_segmentation_benchmark_v0_normal",
+  "out": "runs/conditioned_normals_seed7",
+  "variant": "conditioned",
+  "normals": true,
+  "epochs": 80,
+  "points": 1024,
+  "batch_size": 24,
+  "lr": 0.001,
+  "seed": 7,
+  "eval_seed": 42,
+  "init_checkpoint": null,
+  "workers": 0,
+  "limit": 0,
+  "device": "cuda",
+  "resume": false
+}

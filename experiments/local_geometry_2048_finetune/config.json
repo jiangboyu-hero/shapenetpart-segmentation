@@ -1,0 +1,17 @@
+{
+  "data": "data/shapenetcore_partanno_segmentation_benchmark_v0_normal",
+  "out": "runs/local_geometry_2048_finetune",
+  "variant": "local_geometry",
+  "normals": true,
+  "epochs": 40,
+  "points": 2048,
+  "batch_size": 12,
+  "lr": 0.0002,
+  "seed": 42,
+  "eval_seed": 42,
+  "init_checkpoint": "runs/local_geometry_normals/best.pt",
+  "workers": 0,
+  "limit": 0,
+  "device": "cuda",
+  "resume": true
+}

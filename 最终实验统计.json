@@ -1,0 +1,240 @@
+{
+  "multi_seed": {
+    "conditioned_normals": {
+      "runs": [
+        {
+          "seed": 42,
+          "name": "conditioned_normals",
+          "instance_miou": 0.8440702950491032,
+          "class_miou": 0.8106122416664616
+        },
+        {
+          "seed": 7,
+          "name": "conditioned_normals_seed7",
+          "instance_miou": 0.8431727878678734,
+          "class_miou": 0.8099664237647648
+        },
+        {
+          "seed": 2026,
+          "name": "conditioned_normals_seed2026",
+          "instance_miou": 0.845159251435999,
+          "class_miou": 0.8046380808493997
+        }
+      ],
+      "instance_miou": {
+        "mean": 0.8441341114509919,
+        "sample_std": 0.0009947682025150777
+      },
+      "class_miou": {
+        "mean": 0.808405582093542,
+        "sample_std": 0.0032786917221658083
+      }
+    },
+    "local_geometry_normals": {
+      "runs": [
+        {
+          "seed": 42,
+          "name": "local_geometry_normals",
+          "instance_miou": 0.8554981496085815,
+          "class_miou": 0.8289555380678661
+        },
+        {
+          "seed": 7,
+          "name": "local_geometry_normals_seed7",
+          "instance_miou": 0.8554566961206892,
+          "class_miou": 0.8218645142389585
+        },
+        {
+          "seed": 2026,
+          "name": "local_geometry_normals_seed2026",
+          "instance_miou": 0.8564285923264241,
+          "class_miou": 0.8208843111746704
+        }
+      ],
+      "instance_miou": {
+        "mean": 0.8557944793518982,
+        "sample_std": 0.0005495489480120112
+      },
+      "class_miou": {
+        "mean": 0.8239014544938317,
+        "sample_std": 0.004404318345874163
+      }
+    }
+  },
+  "paired_deltas": [
+    {
+      "seed": 42,
+      "instance_miou_delta_pp": 1.1427854559478257,
+      "class_miou_delta_pp": 1.834329640140453
+    },
+    {
+      "seed": 7,
+      "instance_miou_delta_pp": 1.2283908252815778,
+      "class_miou_delta_pp": 1.1898090474193657
+    },
+    {
+      "seed": 2026,
+      "instance_miou_delta_pp": 1.1269340890425084,
+      "class_miou_delta_pp": 1.6246230325270727
+    }
+  ],
+  "high_resolution": {
+    "parent_val2048": {
+      "instance_miou": 0.8686874261372208,
+      "class_miou": 0.8133720746046714,
+      "accuracy": 0.9513541631795661,
+      "per_class_iou": {
+        "Airplane": 0.8847969823858712,
+        "Bag": 0.8530151399510717,
+        "Cap": 0.807296130860028,
+        "Car": 0.7727691419830733,
+        "Chair": 0.9203386703377642,
+        "Earphone": 0.5453042067118524,
+        "Guitar": 0.9152521174170448,
+        "Knife": 0.8810592709572391,
+        "Lamp": 0.8249740677344759,
+        "Laptop": 0.9705747653261606,
+        "Motorbike": 0.6206519659863123,
+        "Mug": 0.9409936637813916,
+        "Pistol": 0.8579066333925258,
+        "Rocket": 0.5869912768584921,
+        "Skateboard": 0.7795784755713879,
+        "Table": 0.8524506844200518
+      },
+      "class_count": 16,
+      "instance_count": 1867,
+      "loss": 0.14778846494322737,
+      "checkpoint": "runs/local_geometry_normals/best.pt",
+      "selected_epoch": 77,
+      "split": "val",
+      "points": 2048,
+      "eval_seed": 42
+    },
+    "candidate_val2048": {
+      "instance_miou": 0.8709536697054487,
+      "class_miou": 0.8156006120359285,
+      "accuracy": 0.9529811571036422,
+      "per_class_iou": {
+        "Airplane": 0.889060642413142,
+        "Bag": 0.8619621909563588,
+        "Cap": 0.7490455753459144,
+        "Car": 0.788641805383267,
+        "Chair": 0.9226909082447948,
+        "Earphone": 0.5394206201772201,
+        "Guitar": 0.9264914526594432,
+        "Knife": 0.8862203672646276,
+        "Lamp": 0.8319311965911673,
+        "Laptop": 0.969018647694421,
+        "Motorbike": 0.6420438296998606,
+        "Mug": 0.9435484372259808,
+        "Pistol": 0.8535460523002506,
+        "Rocket": 0.6182734981818889,
+        "Skateboard": 0.7788007858305334,
+        "Table": 0.8489137826059842
+      },
+      "class_count": 16,
+      "instance_count": 1867,
+      "loss": 0.14634431768498066,
+      "checkpoint": "runs/local_geometry_2048_finetune/best.pt",
+      "selected_epoch": 31,
+      "split": "val",
+      "points": 2048,
+      "eval_seed": 42
+    },
+    "parent_test2048": {
+      "instance_miou": 0.8476767410022225,
+      "class_miou": 0.8220714149886329,
+      "accuracy": 0.9418941914578984,
+      "per_class_iou": {
+        "Airplane": 0.8260956328748964,
+        "Bag": 0.782149702699864,
+        "Cap": 0.9001053178784978,
+        "Car": 0.7588961070994882,
+        "Chair": 0.9037003366051221,
+        "Earphone": 0.7763629140860006,
+        "Guitar": 0.902338552564407,
+        "Knife": 0.8590455462229947,
+        "Lamp": 0.821775656800795,
+        "Laptop": 0.9579433743635659,
+        "Motorbike": 0.6986235615400904,
+        "Mug": 0.9364667247239755,
+        "Pistol": 0.8165766755050036,
+        "Rocket": 0.6245048663008897,
+        "Skateboard": 0.7610466335257818,
+        "Table": 0.8275110370267548
+      },
+      "class_count": 16,
+      "instance_count": 2874,
+      "loss": 0.1793547234418248,
+      "checkpoint": "runs/local_geometry_normals/best.pt",
+      "selected_epoch": 77,
+      "split": "test",
+      "points": 2048,
+      "eval_seed": 42
+    },
+    "candidate_test1024": {
+      "instance_miou": 0.8508241292292327,
+      "class_miou": 0.823468667110983,
+      "accuracy": 0.9415391087117259,
+      "per_class_iou": {
+        "Airplane": 0.8369053829909476,
+        "Bag": 0.7835826348332015,
+        "Cap": 0.8838764095497919,
+        "Car": 0.7785087816210524,
+        "Chair": 0.9039130283363531,
+        "Earphone": 0.7590462892531836,
+        "Guitar": 0.9089078991142999,
+        "Knife": 0.8735340300941281,
+        "Lamp": 0.8383324198931091,
+        "Laptop": 0.9598458078974552,
+        "Motorbike": 0.6836162590959637,
+        "Mug": 0.9301736131557575,
+        "Pistol": 0.8034242843114104,
+        "Rocket": 0.6359839593538256,
+        "Skateboard": 0.7724561144615292,
+        "Table": 0.8233917598137207
+      },
+      "class_count": 16,
+      "instance_count": 2874,
+      "loss": 0.18432195861055856,
+      "checkpoint": "runs/local_geometry_2048_finetune/best.pt",
+      "selected_epoch": 31,
+      "split": "test",
+      "points": 1024,
+      "eval_seed": 42
+    },
+    "candidate_test2048": {
+      "instance_miou": 0.854927025697616,
+      "class_miou": 0.831145318377654,
+      "accuracy": 0.9448079087291231,
+      "per_class_iou": {
+        "Airplane": 0.838681952952287,
+        "Bag": 0.8021031019412767,
+        "Cap": 0.891976860927559,
+        "Car": 0.778129743078357,
+        "Chair": 0.9081147759829951,
+        "Earphone": 0.7841190361704683,
+        "Guitar": 0.913491283789576,
+        "Knife": 0.8733949949041587,
+        "Lamp": 0.8403167959687802,
+        "Laptop": 0.9583182122631273,
+        "Motorbike": 0.717998353265855,
+        "Mug": 0.9402472772218748,
+        "Pistol": 0.8134188646598907,
+        "Rocket": 0.6363061473752963,
+        "Skateboard": 0.7738258270146973,
+        "Table": 0.8278818665262639
+      },
+      "class_count": 16,
+      "instance_count": 2874,
+      "loss": 0.17427858798949356,
+      "checkpoint": "runs/local_geometry_2048_finetune/best.pt",
+      "selected_epoch": 31,
+      "split": "test",
+      "points": 2048,
+      "eval_seed": 42
+    },
+    "recommended_by_val2048": "local_geometry_2048_finetune"
+  },
+  "protocol": "1024-point three-seed results use eval_seed42; high-resolution comparison uses equal 2048-point eval; seed42 high-resolution model receives 40 extra fine-tuning epochs."
+}

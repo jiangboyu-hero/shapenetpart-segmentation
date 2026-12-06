@@ -1,0 +1,71 @@
+{
+  "train": {
+    "instances": 12105,
+    "categories": {
+      "Knife": 277,
+      "Airplane": 1958,
+      "Laptop": 318,
+      "Table": 3827,
+      "Chair": 2649,
+      "Lamp": 1117,
+      "Guitar": 550,
+      "Earphone": 49,
+      "Rocket": 46,
+      "Mug": 130,
+      "Car": 659,
+      "Pistol": 201,
+      "Bag": 54,
+      "Motorbike": 125,
+      "Cap": 39,
+      "Skateboard": 106
+    }
+  },
+  "val": {
+    "instances": 1867,
+    "categories": {
+      "Airplane": 391,
+      "Table": 588,
+      "Car": 81,
+      "Lamp": 143,
+      "Chair": 393,
+      "Mug": 16,
+      "Laptop": 44,
+      "Guitar": 78,
+      "Skateboard": 15,
+      "Motorbike": 26,
+      "Pistol": 30,
+      "Bag": 8,
+      "Knife": 35,
+      "Cap": 5,
+      "Earphone": 6,
+      "Rocket": 8
+    }
+  },
+  "test": {
+    "instances": 2874,
+    "categories": {
+      "Chair": 704,
+      "Table": 848,
+      "Airplane": 341,
+      "Lamp": 286,
+      "Pistol": 44,
+      "Car": 158,
+      "Knife": 80,
+      "Skateboard": 31,
+      "Rocket": 12,
+      "Guitar": 159,
+      "Mug": 38,
+      "Laptop": 83,
+      "Motorbike": 51,
+      "Earphone": 14,
+      "Bag": 14,
+      "Cap": 11
+    }
+  },
+  "source_overlap": {
+    "train_val": 9,
+    "train_test": 23,
+    "val_test": 3
+  },
+  "policy": "Keep test unchanged; remove test from val; remove val and test from train."
+}

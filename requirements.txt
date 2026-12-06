@@ -1,0 +1,4 @@
+# Install torch 2.7.1 for your CPU or GPU first (see README).
+numpy==2.2.6
+matplotlib>=3.8,<4
+plotly>=5.18,<8
