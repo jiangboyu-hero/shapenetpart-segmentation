@@ -1,0 +1,183 @@
+{
+  "owner": "xiaojiazhou",
+  "method": "DOD",
+  "order": [
+    "D42",
+    "O7",
+    "D2026"
+  ],
+  "members": {
+    "D42": {
+      "sha256": "256e0b756c2064c813f4fc8f598d8c1783b59f23ea6a187c1272913315400dc0",
+      "source": "79c182b2d2864f547a29b5d7278796ed81b83f08ee3b3abf73ebad4e9d49b647",
+      "epoch": 83,
+      "file": "dod/weights/D42.pt"
+    },
+    "O7": {
+      "sha256": "99a123df766639524bf261224b3b024595b796210199163c7af3f472d5c8fdf3",
+      "source": "99a123df766639524bf261224b3b024595b796210199163c7af3f472d5c8fdf3",
+      "epoch": 79,
+      "file": "experiments/local_geometry_normals_seed7/best.pt"
+    },
+    "D2026": {
+      "sha256": "a97c4231c58d7cf366c2844f06f0254bc5e0c02cb145825b9c5889077331b91c",
+      "source": "3464485755c593519b796c8de57fecbdd758cce53fbb5ff7736fa84735ad93c3",
+      "epoch": 76,
+      "file": "dod/weights/D2026.pt"
+    }
+  },
+  "categories": [
+    {
+      "class_id": 0,
+      "name": "Airplane",
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "Bag",
+      "parts": [
+        4,
+        5
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "Cap",
+      "parts": [
+        6,
+        7
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "Car",
+      "parts": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "Chair",
+      "parts": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "Earphone",
+      "parts": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "class_id": 6,
+      "name": "Guitar",
+      "parts": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "class_id": 7,
+      "name": "Knife",
+      "parts": [
+        22,
+        23
+      ]
+    },
+    {
+      "class_id": 8,
+      "name": "Lamp",
+      "parts": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "class_id": 9,
+      "name": "Laptop",
+      "parts": [
+        28,
+        29
+      ]
+    },
+    {
+      "class_id": 10,
+      "name": "Motorbike",
+      "parts": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "class_id": 11,
+      "name": "Mug",
+      "parts": [
+        36,
+        37
+      ]
+    },
+    {
+      "class_id": 12,
+      "name": "Pistol",
+      "parts": [
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "class_id": 13,
+      "name": "Rocket",
+      "parts": [
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "class_id": 14,
+      "name": "Skateboard",
+      "parts": [
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "class_id": 15,
+      "name": "Table",
+      "parts": [
+        47,
+        48,
+        49
+      ]
+    }
+  ],
+  "lock_sha": "d593a0afc3fb42aec6c4f19f7c86b1256e7dac2e68ce554cc8c7e4a479a6008e",
+  "test": [
+    0.8731330087351121,
+    0.8515903490817991,
+    0.9502986092988865
+  ]
+}

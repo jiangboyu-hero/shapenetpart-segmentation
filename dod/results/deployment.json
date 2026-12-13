@@ -1,0 +1,20 @@
+{
+  "method": "DOD",
+  "device": "cpu",
+  "cases": 2874,
+  "points": 2942976,
+  "input": "5f6b0bfa6b3012ceb857e2cb639fb193f0850036c8fb97860d2bb0fcc0d778be",
+  "zip_sha": "a339decafd5b12bf064073f39d6d0496286f49f6e120996443427bcce4a84622",
+  "changed_points": 7,
+  "changed_objects": 5,
+  "metrics_pct": [
+    87.31343879372481,
+    85.15929103870842,
+    95.02999684672929
+  ],
+  "cpu_minus_gpu_pp": [
+    0.0001379202136053692,
+    0.0002561305285087023,
+    0.0001359168406378508
+  ]
+}
