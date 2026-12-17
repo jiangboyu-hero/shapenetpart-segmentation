@@ -1,42 +1,45 @@
-# ShapeNetPart 三维点云部件分割 · DOD 1024
+# ShapeNetPart 部件分割 · 任意旋转下的 1,024 点预测
 
-[实验报告与消融](dod/README.md) · [汇报用图](dod/results/comparison.png) · [模型权重清单](dod/model.json) · [原版项目说明](README-baseline.md)
+[实验报告与消融](rotation/README.md) · [逐类结果图](rotation/results/categories.png) · [完整指标](rotation/results/metrics.json) · [DOD 稳定版](https://github.com/jiangboyu-hero/shapenetpart-segmentation/tree/xiaojiazhou/dod-1024) · [初版说明](README-baseline.md)
 
-输入物体类别和 1,024 个带法向量的点，预测每个点所属的部件。DOD 保留原版局部几何模型 O7，加入从头训练的 D42 和 D2026 两个 DeLA 模型。三个模型共享输入，逐点等权平均预测概率。
+同一把椅子旋转之后，椅背仍应被识别为椅背。这里让模型同时利用物体自身的几何主轴和训练集里的常见朝向，再由点云本身决定两路预测的权重。输入为点坐标、已知物体类别和可选法向量，输出为每个点的部件编号。推理时无需提供旋转角度或指定模式。
 
 ## 测试结果
 
-统一使用 ShapeNetPart 的 2,874 件测试物体，覆盖 16 类。两组模型使用完全相同的采样点，均未使用测试时增强。
+2,874 件测试物体，16 类，50 个部件编号。两种方法在每个条件下使用完全相同的点和输入通道。表中指标均为百分数。
 
-| 指标 | 原版 OOO | DOD | 提升（百分点） |
-|---|---:|---:|---:|
-| Instance mIoU | 86.275% | **87.313%** | +1.038 |
-| Class mIoU | 83.306% | **85.159%** | +1.853 |
-| 点准确率 | 94.674% | **95.030%** | +0.356 |
-| 部件边界点准确率 | 76.425% | **78.397%** | +1.972 |
+| 输入 | 方法 | Instance mIoU | Class mIoU | 点准确率 |
+|---|---|---:|---:|---:|
+| 原始姿态，XYZ + 法向 | DOD 稳定版 | 87.313 | 85.159 | 95.030 |
+| 原始姿态，XYZ + 法向 | **自动融合** | **87.403** | **85.264** | **95.041** |
+| 随机 SO(3)，仅 XYZ | DOD 稳定版 | 37.911 | 38.480 | 55.601 |
+| 随机 SO(3)，仅 XYZ | **自动融合** | **85.627** | **82.114** | **93.767** |
 
-DOD 在 16 类中有 15 类的平均 IoU 提高。全部测试点净减少 10,485 个错误，其中 8,303 个来自部件边界。
+随机旋转取三次独立抽样的均值。自动融合在原始姿态上保持相近精度，旋转后 Class mIoU 比 DOD 高 **43.634 个百分点**。另在相同旋转下保留并同步旋转法向量，自动融合的 Class mIoU 为 **82.104%**，DOD 为 **40.051%**（种子 42）。多视图推理增加了计算量。
 
-![逐类别提升、置信区间与边界误差分析](dod/results/comparison.png)
+![16 类物体旋转后的 IoU，橙点为 DOD，绿点为自动融合，竖线为自动融合在原始姿态下的结果](rotation/results/categories.png)
 
 ## 快速复核
 
-使用 Python 3.12 或 3.13。以下命令用随仓库提供的[逐物体统计](dod/results/objects.csv)复算结果，无需显卡或下载数据集。
+Python 3.12 或 3.13。在仓库根目录运行，复算指标和配对置信区间只需要 NumPy。
 
 ```bash
-git clone --branch xiaojiazhou/dod-1024 --single-branch https://github.com/jiangboyu-hero/shapenetpart-segmentation.git shapenetpart-dod
-cd shapenetpart-dod
+git clone --branch xiaojiazhou/rotation-1024 --single-branch https://github.com/jiangboyu-hero/shapenetpart-segmentation.git shapenetpart-rotation
+cd shapenetpart-rotation
 python -m pip install numpy==2.3.1
-python -m dod.compare
+python -m rotation.report
 ```
 
-## 运行模型
+## 预测自己的点云
 
-三个权重已随分支提供。用自己的椅子点云替换 `chair.txt`，每行前六列依次为 XYZ 和法向量。输出文件包含采样点的原始行号与预测部件编号。
+模型权重随分支提供。将 `chair.txt` 换成自己的椅子点云，每行三列 XYZ 或六列 XYZ 与法向量，空白分隔。类别名称见 [data.py](data.py)。
 
 ```bash
 python -m pip install torch==2.9.1
-python -m dod.inference chair.txt chair-pred.npz --category Chair
+python -m rotation.inference chair.txt runs/chair-pred.npz --category Chair
+python -m unittest discover -v
 ```
 
-[完整测试集评测和从头训练步骤](dod/README.md#复现步骤) · [DeLA 原始实现](https://github.com/Matrix-ASC/DeLA) · [许可说明](dod/DeLA-LICENSE.txt)
+输出 `predictions` 是 1,024 个采样点的预测，`row_index` 给出它们在输入文件中从零开始的行号。完整数据评测、训练环境和消融定义见[实验报告](rotation/README.md)。
+
+[稳定版训练与对照](dod/README.md) · [DeLA 源码](https://github.com/Matrix-ASC/DeLA) · [许可说明](dod/DeLA-LICENSE.txt)

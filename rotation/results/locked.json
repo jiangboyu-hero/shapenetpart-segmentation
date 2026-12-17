@@ -1,0 +1,28 @@
+{
+  "recipe": "xyz40",
+  "gate": [
+    "same",
+    2.5,
+    3.0
+  ],
+  "tag": "mix_same_2.5_3.0",
+  "joint": "ce59ce6ccfbe51f62712db2ee06183d14baac69e75acb165511dc4d12cfd7d0f",
+  "align": "06c8d510126a4d9fa5518ec891b1c25e58bc332d2115e3fd1c8290441bb34333",
+  "clean": [
+    89.1753,
+    85.0728,
+    95.9502
+  ],
+  "rotation": [
+    87.5481,
+    82.5469,
+    94.8296
+  ],
+  "seeds": [
+    42,
+    314,
+    2718
+  ],
+  "policy": "Adjust gate for estimated alignment. Select highest rotated Class among candidates retaining both validation mIoUs and within 0.051 pp of clean point accuracy. Test subset labels never used in routing.",
+  "epoch": 55
+}
